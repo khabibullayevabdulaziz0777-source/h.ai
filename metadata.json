@@ -1,0 +1,6 @@
+{
+  "name": "Abdulaziz AI",
+  "description": "Tezkor va aniq AI yordamchi — rus, o'zbek va ingliz tillarida jonli ovozli javoblar bilan.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
