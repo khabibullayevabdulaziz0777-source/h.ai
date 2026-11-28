@@ -49,7 +49,7 @@ import { ttsPlayer, type SpeakPhase } from "./utils/ttsPlayer";
 const STORAGE_KEYS = {
   chats: "abdulaziz_ai_chats_v4",
   activeChat: "abdulaziz_ai_active_v4",
-  lang: "abdulaziz_ai_lang_v4",
+  lang: "abdulaziz_ai_lang_v5",
   theme: "abdulaziz_ai_theme_v4",
   account: "abdulaziz_ai_account_v4",
   accountsList: "abdulaziz_ai_accounts_list_v4",
@@ -512,7 +512,7 @@ export default function App() {
     if (!targetChatId || !activeChat) {
       const newChat: ChatSession = {
         id: genId("chat"),
-        title: (text || "Rasm").slice(0, 46),
+        title: (text || t.imageLabel).slice(0, 46),
         pinned: false,
         updatedAt: Date.now(),
         messages: [userMsg, assistantMsg],
@@ -590,7 +590,7 @@ export default function App() {
     }
 
     if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
-      showToast("Brauzerda mikrofon qo'llab-quvvatlanmaydi");
+      showToast(t.micUnsupported);
       return;
     }
 
@@ -646,7 +646,7 @@ export default function App() {
             });
           }
         } catch (err) {
-          showToast(err instanceof Error ? err.message : "Ovozni tanib bo'lmadi");
+          showToast(err instanceof Error ? err.message : t.transcribeFailed);
         } finally {
           setIsTranscribing(false);
         }
@@ -655,7 +655,7 @@ export default function App() {
       recorder.start();
       setIsRecording(true);
     } catch {
-      showToast("Mikrofonga ruxsat berilmadi");
+      showToast(t.micDenied);
       setIsRecording(false);
     }
   };

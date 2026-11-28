@@ -35,6 +35,10 @@ export interface TranslationPack {
   attachImage: string;
   voiceInput: string;
   send: string;
+  imageLabel: string;
+  micUnsupported: string;
+  micDenied: string;
+  transcribeFailed: string;
   settingsLabels: {
     accountGroup: string;
     limits: string;
@@ -73,6 +77,9 @@ export interface TranslationPack {
     fontSizeLabel: string;
     locationLabel: string;
     testVoice: string;
+    chatsCount: string;
+    messagesCount: string;
+    plusFeatures: string[];
   };
   notesLabels: {
     placeholder: string;
@@ -132,6 +139,10 @@ export const I18N: Record<Lang, TranslationPack> = {
     attachImage: "Добавить фото",
     voiceInput: "Голосовой ввод",
     send: "Отправить",
+    imageLabel: "Фото",
+    micUnsupported: "Голосовой ввод не поддерживается в этом браузере",
+    micDenied: "Нет доступа к микрофону",
+    transcribeFailed: "Не удалось распознать речь",
     settingsLabels: {
       accountGroup: "Профиль",
       limits: "Статистика использования",
@@ -170,6 +181,14 @@ export const I18N: Record<Lang, TranslationPack> = {
       fontSizeLabel: "Размер шрифта",
       locationLabel: "Ваше местоположение",
       testVoice: "Проверить",
+      chatsCount: "Чатов",
+      messagesCount: "Сообщений",
+      plusFeatures: [
+        "Быстрый, сбалансированный и глубокий режимы мышления",
+        "Живая потоковая озвучка на русском, узбекском и английском",
+        "Поиск в Google для актуальных данных и анализ изображений",
+        "Точный голосовой ввод через Gemini 3.5 Transcribe",
+      ],
     },
     notesLabels: {
       placeholder: "Новая заметка или идея...",
@@ -227,6 +246,10 @@ export const I18N: Record<Lang, TranslationPack> = {
     attachImage: "Rasm qo'shish",
     voiceInput: "Ovozli kiritish",
     send: "Yuborish",
+    imageLabel: "Rasm",
+    micUnsupported: "Brauzerda mikrofon qo'llab-quvvatlanmaydi",
+    micDenied: "Mikrofonga ruxsat berilmadi",
+    transcribeFailed: "Ovozni tanib bo'lmadi",
     settingsLabels: {
       accountGroup: "Profil",
       limits: "Foydalanish statistikasi",
@@ -265,6 +288,14 @@ export const I18N: Record<Lang, TranslationPack> = {
       fontSizeLabel: "Matn o'lchami",
       locationLabel: "Joylashuvingiz (kontekst uchun)",
       testVoice: "Sinab ko'rish",
+      chatsCount: "Chatlar",
+      messagesCount: "Xabarlar",
+      plusFeatures: [
+        "Tez, aqlli va chuqur fikrlash rejimlari",
+        "Rus, o'zbek va ingliz tillarida jonli oqimli ovoz",
+        "Yangi ma'lumotlar uchun Google Qidiruv va rasm tahlili",
+        "Gemini 3.5 Transcribe orqali aniq ovozli kiritish",
+      ],
     },
     notesLabels: {
       placeholder: "Yangi eslatma yoki g'oya yozing...",
@@ -322,6 +353,10 @@ export const I18N: Record<Lang, TranslationPack> = {
     attachImage: "Attach image",
     voiceInput: "Voice input",
     send: "Send",
+    imageLabel: "Image",
+    micUnsupported: "Microphone is not supported in this browser",
+    micDenied: "Microphone access denied",
+    transcribeFailed: "Could not transcribe voice",
     settingsLabels: {
       accountGroup: "Profile",
       limits: "Usage statistics",
@@ -360,6 +395,14 @@ export const I18N: Record<Lang, TranslationPack> = {
       fontSizeLabel: "Font size",
       locationLabel: "Your location context",
       testVoice: "Test",
+      chatsCount: "Chats",
+      messagesCount: "Messages",
+      plusFeatures: [
+        "Fast, smart, and deep thinking modes",
+        "Real-time streaming voice in Russian, Uzbek, and English",
+        "Live Google Search grounding and image analysis",
+        "Accurate voice dictation via Gemini 3.5 Transcribe",
+      ],
     },
     notesLabels: {
       placeholder: "Write a new note or idea...",

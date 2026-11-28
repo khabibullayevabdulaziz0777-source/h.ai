@@ -272,7 +272,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 {account ? account.name || account.email : t.guest}
               </div>
               <div className="text-xs text-[var(--text-secondary)] tabular-nums">
-                Chatlar: {chats.length} · Xabarlar: {totalMsgs}
+                {s.chatsCount}: {chats.length} · {s.messagesCount}: {totalMsgs}
               </div>
             </div>
           )}
@@ -281,10 +281,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             <div className="p-4 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] space-y-2 text-sm">
               <div className="font-semibold">Abdulaziz AI (Gemini 4 Hydrogen + 3.8 TTS)</div>
               <ul className="text-xs text-[var(--text-secondary)] space-y-1.5 list-disc pl-4">
-                <li>Tezkor va chuqur fikrlash rejimlari (Fast / Smart / Deep)</li>
-                <li>O'zbek, rus va ingliz tillarida jonli oqimli ovoz (Streaming PCM TTS)</li>
-                <li>Google Qidiruv integratsiyasi va rasm tahlili</li>
-                <li>Gemini 3.5 Transcribe orqali aniq ovozli kiritish</li>
+                {s.plusFeatures.map((feat, i) => (
+                  <li key={i}>{feat}</li>
+                ))}
               </ul>
             </div>
           )}
